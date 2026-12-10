@@ -42,7 +42,7 @@ API, run `make generate` and commit the result.
 ## Working with AI agents
 
 `AGENTS.md` (root, `backend/`, `frontend/`) holds the conventions; `CLAUDE.md` just imports it.
-Skills in `.agents/skills` (`add-feature`) and per-app `.claude/skills` guide common changes.
+Skills in `.agents/skills` (`add-feature`) and per-app `.agents/skills` guide common changes.
 The `users` feature is the template to copy on both sides.
 
 ## Notes
