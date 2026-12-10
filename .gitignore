@@ -1,0 +1,13 @@
+.env
+.env.local
+node_modules/
+dist/
+coverage/
+bin/
+*.log
+.DS_Store
+frontend/playwright-report/
+frontend/test-results/
+.idea/
+.vscode/*
+!.vscode/settings.json

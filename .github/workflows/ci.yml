@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Cache pinned Go tools
+        uses: actions/cache@v4
+        with:
+          path: backend/bin
+          key: tools-${{ runner.os }}-${{ hashFiles('backend/Makefile') }}
+
+      - run: make setup
+      - run: pnpm -C frontend exec playwright install --with-deps chromium
+
+      # check + migrate-lint + e2e. Fails if any generated file is stale.
+      - run: make ci
+        env:
+          CI: "true"

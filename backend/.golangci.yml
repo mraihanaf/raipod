@@ -1,0 +1,92 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - exhaustive
+    - forcetypeassert
+    - gosec
+    - wrapcheck
+    - errorlint
+    - depguard
+    - revive
+    - gocritic
+    - forbidigo
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: false
+    wrapcheck:
+      # Errors from our own packages are already wrapped with context.
+      ignore-package-globs:
+        - github.com/raipod/raipod/backend/*
+        # Huma constructors return ready-made API errors.
+        - github.com/danielgtaylor/huma/v2
+    forbidigo:
+      forbid:
+        - pattern: ^panic$
+          msg: "do not panic; return an error (only package main may exit the process)"
+    revive:
+      rules:
+        - name: exported
+        - name: error-return
+        - name: error-naming
+        - name: unused-parameter
+        - name: var-naming
+    depguard:
+      rules:
+        features-isolated:
+          list-mode: lax
+          files: ["**/internal/features/**", "!**/*_test.go"] # tests are external (package x_test) and import their own feature
+          deny:
+            - pkg: github.com/raipod/raipod/backend/internal/features
+              desc: features must not import other features (shared code belongs in internal/platform)
+        platform-no-features:
+          list-mode: lax
+          files: ["**/internal/platform/**"]
+          deny:
+            - pkg: github.com/raipod/raipod/backend/internal/features
+              desc: platform must not import features
+        only-redis-pkg:
+          list-mode: lax
+          files: ["!**/internal/platform/redis/**"]
+          deny:
+            - pkg: github.com/redis/go-redis
+              desc: only internal/platform/redis may import go-redis
+        only-storage-pkg:
+          list-mode: lax
+          files: ["!**/internal/platform/storage/**"]
+          deny:
+            - pkg: github.com/aws/aws-sdk-go-v2/service/s3
+              desc: only internal/platform/storage may import the S3 client
+        no-aws-v1:
+          list-mode: lax
+          deny:
+            - pkg: github.com/aws/aws-sdk-go/
+              desc: AWS SDK v1 is deprecated; use aws-sdk-go-v2
+  exclusions:
+    generated: strict
+    paths:
+      - internal/db
+    rules:
+      - path: _test\.go
+        linters: [gosec, wrapcheck]
+      - path: cmd/
+        linters: [forbidigo]
+      - path: internal/testutil/
+        linters: [wrapcheck]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    paths:
+      - internal/db

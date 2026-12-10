@@ -1,12 +1,27 @@
-import ReactDOM from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
-import { getRouter } from './router'
+import { StrictMode } from 'react'
+import ReactDOM from 'react-dom/client'
+import { configureApiClient } from '#/api/client'
+import { ToastProvider } from '#/components/ui'
+import { createAppRouter } from './router'
 
-const router = getRouter()
+configureApiClient()
 
-const rootElement = document.getElementById('app')!
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+})
+const router = createAppRouter(queryClient)
 
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement)
-  root.render(<RouterProvider router={router} />)
+const rootElement = document.getElementById('app')
+if (rootElement && !rootElement.innerHTML) {
+  ReactDOM.createRoot(rootElement).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
+      </QueryClientProvider>
+    </StrictMode>,
+  )
 }

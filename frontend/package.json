@@ -7,40 +7,61 @@
   },
   "scripts": {
     "dev": "vite dev --port 3000",
-    "generate-routes": "tsr generate",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "eslint",
-    "format": "prettier --write . && eslint --fix",
-    "check": "prettier --check ."
+    "gen": "openapi-ts && tsr generate",
+    "check:generated": "git diff --exit-code -- src/api/gen src/routeTree.gen.ts && test -z \"$(git ls-files --others --exclude-standard -- src/api/gen src/routeTree.gen.ts)\" || (echo \"Generated files are stale: run pnpm gen and commit.\" && exit 1)",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write . && eslint --fix .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "pnpm gen && pnpm check:generated && pnpm typecheck && pnpm lint && pnpm test"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-devtools": "1.167.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@playwright/test": "^1.65.2",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/eslint-config": "0.5.0",
+    "@tanstack/eslint-plugin-query": "^5.108.7",
+    "@tanstack/eslint-plugin-router": "^1.163.0",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "@tanstack/router-cli": "^1.132.0",
     "@tanstack/router-plugin": "1.170.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.20.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.8.1",
     "typescript": "^6.0.2",
-    "vite": "^8.0.0"
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss"
     ]
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
