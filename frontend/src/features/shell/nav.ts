@@ -21,8 +21,8 @@ export interface NavItem extends NavLeaf {
   icon: Icon
   /** Nested links shown under the item (Containers → Overview/Images/Volumes). */
   children?: ReadonlyArray<NavLeaf>
-  /** Shows a caret-right: the item opens a section with its own sub-nav. */
-  section?: boolean
+  /** For items with children: whether the group starts expanded. */
+  defaultOpen?: boolean
 }
 
 export const platformNav: ReadonlyArray<NavItem> = [
@@ -32,6 +32,7 @@ export const platformNav: ReadonlyArray<NavItem> = [
     label: 'Containers',
     to: '/containers',
     icon: CubeIcon,
+    defaultOpen: true,
     children: [
       { label: 'Overview', to: '/containers' },
       { label: 'Images', to: '/containers/images' },
@@ -45,7 +46,18 @@ export const platformNav: ReadonlyArray<NavItem> = [
 
 export const settingsNav: ReadonlyArray<NavItem> = [
   { label: 'Billing', to: '/billing', icon: CreditCardIcon },
-  { label: 'Setting', to: '/settings', icon: GearIcon, section: true },
+  {
+    label: 'Setting',
+    to: '/settings',
+    icon: GearIcon,
+    children: [
+      { label: 'Profile', to: '/settings/profile' },
+      { label: 'Account', to: '/settings/account' },
+      { label: 'Appearance', to: '/settings/appearance' },
+      { label: 'Notifications', to: '/settings/notifications' },
+      { label: 'Display', to: '/settings/display' },
+    ],
+  },
   { label: 'Support', to: '/support', icon: LifebuoyIcon },
 ]
 

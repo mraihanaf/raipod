@@ -57,4 +57,21 @@ describe('AppSidebar', () => {
     expect(screen.getByRole('link', { name: 'Dashboard' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'VPS' })).toBeInTheDocument()
   })
+
+  it('starts with Containers open and Setting closed, and toggles groups', async () => {
+    renderSidebar(false)
+    const user = userEvent.setup()
+
+    const containers = await screen.findByRole('button', { name: 'Containers' })
+    const setting = screen.getByRole('button', { name: 'Setting' })
+    expect(containers).toHaveAttribute('aria-expanded', 'true')
+    expect(setting).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(setting)
+    expect(setting).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('link', { name: 'Appearance' })).toBeInTheDocument()
+
+    await user.click(containers)
+    expect(containers).toHaveAttribute('aria-expanded', 'false')
+  })
 })

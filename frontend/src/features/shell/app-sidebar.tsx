@@ -1,13 +1,13 @@
 import {
   ArrowsVerticalIcon,
   CaretDownIcon,
-  CaretRightIcon,
   MoonIcon,
   SignOutIcon,
   SunIcon,
   WalletIcon,
 } from '@phosphor-icons/react'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, useLocation, useNavigate } from '@tanstack/react-router'
+import { useId, useState } from 'react'
 import {
   Button,
   Menu,
@@ -19,7 +19,7 @@ import {
 import { cn } from '#/lib/cn'
 import { useTheme } from '#/lib/theme'
 import { demoUser, platformNav, settingsNav } from './nav'
-import type { NavItem } from './nav'
+import type { NavItem, NavLeaf } from './nav'
 
 /*
  * Collapsing is driven by `data-collapsed` on the <nav> (a Tailwind `group`):
@@ -31,6 +31,113 @@ const fade =
 const itemClasses =
   'flex h-8 w-full items-center gap-2 overflow-hidden rounded-lg px-2 text-sm text-rd-text transition-colors hover:bg-rd-active focus-visible:outline-2 focus-visible:outline-rd-accent'
 const activeClasses = 'bg-rd-active font-medium'
+
+/** A top-level link element (an element, not a component, so Tooltip can attach to it). */
+function navLeafLink(item: NavItem, onNavigate: (() => void) | undefined) {
+  return (
+    <Link
+      to={item.to}
+      onClick={onNavigate}
+      className={itemClasses}
+      activeProps={{ className: activeClasses }}
+      activeOptions={{ exact: false }}
+    >
+      <item.icon size={16} className="shrink-0" aria-hidden />
+      <span className={cn('flex-1', fade)}>{item.label}</span>
+    </Link>
+  )
+}
+
+/**
+ * A parent item with nested links. Expanded sidebar: a disclosure button
+ * that folds its links open/closed (auto-opens when you navigate into it).
+ * Icon rail: a plain link to the section, since nested links are hidden.
+ */
+function NavCollapsible({
+  item,
+  children,
+  collapsed,
+  onNavigate,
+}: {
+  item: NavItem
+  children: ReadonlyArray<NavLeaf>
+  collapsed: boolean
+  onNavigate: (() => void) | undefined
+}) {
+  const inSection = useLocation({
+    select: (location) =>
+      location.pathname === item.to ||
+      location.pathname.startsWith(`${item.to}/`),
+  })
+  const [open, setOpen] = useState(item.defaultOpen === true || inSection)
+  // Entering the section (e.g. from a link elsewhere) opens the group.
+  const [wasInSection, setWasInSection] = useState(inSection)
+  if (inSection !== wasInSection) {
+    setWasInSection(inSection)
+    if (inSection) setOpen(true)
+  }
+
+  const panelId = useId()
+  const expanded = open && !collapsed
+
+  return (
+    <>
+      {collapsed ? (
+        <Tooltip label={item.label}>{navLeafLink(item, onNavigate)}</Tooltip>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          onClick={() => setOpen((o) => !o)}
+          className={cn(itemClasses, inSection && activeClasses)}
+        >
+          <item.icon size={16} className="shrink-0" aria-hidden />
+          <span className={cn('flex-1 text-left', fade)}>{item.label}</span>
+          <CaretDownIcon
+            size={16}
+            aria-hidden
+            className={cn(
+              'shrink-0 text-rd-muted transition-transform duration-200',
+              !open && '-rotate-90',
+              fade,
+            )}
+          />
+        </button>
+      )}
+      <div
+        id={panelId}
+        inert={!expanded}
+        className={cn(
+          'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+          expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] opacity-0',
+        )}
+      >
+        <ul className="ml-3.5 flex min-h-0 flex-col gap-0.5 overflow-hidden border-l border-rd-border pl-2.5">
+          {children.map((child, i) => (
+            <li
+              key={child.label}
+              className={cn(
+                i === 0 && 'mt-0.5',
+                i === children.length - 1 && 'mb-0.5',
+              )}
+            >
+              <Link
+                to={child.to}
+                onClick={onNavigate}
+                className="flex h-7 items-center rounded-lg px-2.5 text-sm whitespace-nowrap text-rd-text transition-colors hover:bg-rd-active"
+                activeProps={{ className: activeClasses }}
+                activeOptions={{ exact: true }}
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
 
 function NavGroup({
   label,
@@ -56,60 +163,19 @@ function NavGroup({
       <ul className="flex flex-col gap-1">
         {items.map((item) => (
           <li key={item.label}>
-            <Tooltip label={item.label} disabled={!collapsed}>
-              <Link
-                to={item.to}
-                onClick={onNavigate}
-                className={itemClasses}
-                activeProps={{ className: activeClasses }}
-                activeOptions={{ exact: false }}
-              >
-                <item.icon size={16} className="shrink-0" aria-hidden />
-                <span className={cn('flex-1', fade)}>{item.label}</span>
-                {item.children ? (
-                  <CaretDownIcon
-                    size={16}
-                    className={cn('shrink-0 text-rd-muted', fade)}
-                    aria-hidden
-                  />
-                ) : null}
-                {item.section ? (
-                  <CaretRightIcon
-                    size={16}
-                    className={cn('shrink-0 text-rd-muted', fade)}
-                    aria-hidden
-                  />
-                ) : null}
-              </Link>
-            </Tooltip>
             {item.children ? (
-              <div
-                className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-200 group-data-[collapsed]:grid-rows-[0fr] group-data-[collapsed]:opacity-0"
-                inert={collapsed}
+              <NavCollapsible
+                item={item}
+                collapsed={collapsed}
+                onNavigate={onNavigate}
               >
-                <ul className="ml-3.5 flex min-h-0 flex-col gap-0.5 overflow-hidden border-l border-rd-border pl-2.5">
-                  {item.children.map((child, i) => (
-                    <li
-                      key={child.label}
-                      className={cn(
-                        i === 0 && 'mt-0.5',
-                        i === (item.children?.length ?? 0) - 1 && 'mb-0.5',
-                      )}
-                    >
-                      <Link
-                        to={child.to}
-                        onClick={onNavigate}
-                        className="flex h-7 items-center rounded-lg px-2.5 text-sm whitespace-nowrap text-rd-text transition-colors hover:bg-rd-active"
-                        activeProps={{ className: activeClasses }}
-                        activeOptions={{ exact: true }}
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+                {item.children}
+              </NavCollapsible>
+            ) : (
+              <Tooltip label={item.label} disabled={!collapsed}>
+                {navLeafLink(item, onNavigate)}
+              </Tooltip>
+            )}
           </li>
         ))}
       </ul>

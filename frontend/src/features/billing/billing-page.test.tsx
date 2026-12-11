@@ -13,7 +13,7 @@ describe('BillingPage', () => {
     expect(
       screen.getByRole('columnheader', { name: 'Amount' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Purchase VPS - test-aapanel')).toBeInTheDocument()
+    expect(screen.getByText('Purchase VPS - test-1')).toBeInTheDocument()
   })
 
   it('reports tab changes', async () => {

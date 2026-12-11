@@ -15,7 +15,7 @@ describe('filterContainers', () => {
     ).toEqual(['db-redis'])
     expect(
       filterContainers(containers, { ...base, q: 'ALPINE' }).map((c) => c.name),
-    ).toEqual(['db-redis', 'worker-node', 'cache-memcached'])
+    ).toEqual(['db-redis', 'worker-node'])
   })
 
   it('combines status and plan filters', () => {
@@ -24,10 +24,7 @@ describe('filterContainers', () => {
       status: ['active'],
       plan: ['Basic'],
     })
-    expect(rows.map((c) => c.name)).toEqual([
-      'web-server-01',
-      'cache-memcached',
-    ])
+    expect(rows.map((c) => c.name)).toEqual(['web-server-01'])
   })
 
   it('falls back to defaults for invalid search params', () => {

@@ -10,8 +10,8 @@ const profileDefaults: ProfileValues = {
   firstName: 'Demo',
   lastName: 'User',
   email: 'demo@raipod.com',
-  company: 'KodingWorks',
-  website: 'https://kodingworks.io',
+  company: 'Raipod',
+  website: 'https://raipod.com',
 }
 
 const marketingDefaults: MarketingValues = { marketingEmails: true }
