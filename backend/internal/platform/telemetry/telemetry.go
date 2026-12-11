@@ -115,7 +115,7 @@ func (h traceIDHandler) Handle(ctx context.Context, r slog.Record) error {
 	if sc := trace.SpanContextFromContext(ctx); sc.IsValid() {
 		r.AddAttrs(slog.String("trace_id", sc.TraceID().String()), slog.String("span_id", sc.SpanID().String()))
 	}
-	return h.Handler.Handle(ctx, r) //nolint:wrapcheck // thin pass-through
+	return h.Handler.Handle(ctx, r)
 }
 
 func (h traceIDHandler) WithAttrs(a []slog.Attr) slog.Handler {

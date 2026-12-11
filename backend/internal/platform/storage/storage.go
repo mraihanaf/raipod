@@ -1,5 +1,3 @@
-// Package storage is a thin S3 wrapper (AWS SDK v2). It is the ONLY package allowed to
-// import service/s3. Point Endpoint at MinIO for local development.
 package storage
 
 import (
@@ -35,9 +33,6 @@ func New(ctx context.Context, cfg Config) (*Client, error) {
 	awsCfg, err := config.LoadDefaultConfig(ctx,
 		config.WithRegion(cfg.Region),
 		config.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(cfg.AccessKey, cfg.SecretKey, "")),
-		// MinIO and other S3-compatible stores reject the default trailing checksums.
-		config.WithRequestChecksumCalculation(aws.RequestChecksumCalculationWhenRequired),
-		config.WithResponseChecksumValidation(aws.ResponseChecksumValidationWhenRequired),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("load aws config: %w", err)

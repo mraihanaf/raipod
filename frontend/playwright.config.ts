@@ -1,7 +1,5 @@
 import { defineConfig } from '@playwright/test'
 
-// `make e2e` starts infra + API + Vite; this config only starts the frontend dev server.
-// The API must be reachable at E2E_API_URL (default http://localhost:8080).
 const apiUrl = process.env.E2E_API_URL ?? 'http://localhost:8080'
 
 export default defineConfig({

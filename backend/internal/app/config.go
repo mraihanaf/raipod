@@ -1,4 +1,3 @@
-// Package app wires the application together. No business logic lives here.
 package app
 
 import (

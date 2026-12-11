@@ -7,7 +7,6 @@ ATLAS_VERSION         := v1.3.0
 GOLANGCI_LINT_VERSION := v2.16.0
 NILAWAY_VERSION       := v0.0.0-20261207123437-be94db5d41cc
 
-# Load local config (DATABASE_URL, ...) if present.
 -include .env
 export
 

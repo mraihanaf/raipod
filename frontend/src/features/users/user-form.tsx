@@ -29,7 +29,6 @@ export function UserForm({ onCreated }: { onCreated: (user: User) => void }) {
 
   const form = useForm({
     defaultValues,
-    // The generated Zod schema is the single source of client-side validation rules.
     validators: { onChange: zCreateUserBody, onSubmit: zCreateUserBody },
     onSubmit: async ({ value, formApi }) => {
       try {
@@ -37,7 +36,6 @@ export function UserForm({ onCreated }: { onCreated: (user: User) => void }) {
         toast.add({ title: 'User created' })
         onCreated(user)
       } catch (error) {
-        // 422 -> field errors, 409 and others -> form-level message.
         const { form: formError, fields } = toFormErrors(error)
         formApi.setErrorMap({ onSubmit: { form: formError, fields } })
       }

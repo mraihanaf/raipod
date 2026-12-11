@@ -1,4 +1,3 @@
-// Package users is the golden-template feature: copy it when adding a new one.
 package users
 
 import (

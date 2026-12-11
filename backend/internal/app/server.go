@@ -91,7 +91,6 @@ func Run(ctx context.Context) error {
 // DumpOpenAPI writes the OpenAPI 3.1 spec as YAML without touching any infrastructure.
 func DumpOpenAPI(w io.Writer) error {
 	api := newAPI(chi.NewMux())
-	// Handlers are never invoked while dumping, so the service has no real dependencies.
 	registerAPI(api, users.NewService(db.New(nil), rediscache.NewCache[db.User](nil, ""), slog.New(slog.DiscardHandler)), slog.New(slog.DiscardHandler))
 	out, err := api.OpenAPI().YAML()
 	if err != nil {

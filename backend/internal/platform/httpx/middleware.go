@@ -1,6 +1,7 @@
 package httpx
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"log/slog"
@@ -46,22 +47,23 @@ func Recoverer(log *slog.Logger) func(http.Handler) http.Handler {
 					return
 				}
 				if err, ok := rec.(error); ok && errors.Is(err, http.ErrAbortHandler) {
-					return // deliberate abort (e.g. client went away): nothing to report
+					return
 				}
 				log.ErrorContext(r.Context(), "panic recovered",
 					slog.Any("panic", rec),
 					slog.String("request_id", middleware.GetReqID(r.Context())),
 				)
-				writeProblem(w, huma.Error500InternalServerError("internal server error"))
+				writeProblem(r.Context(), log, w, huma.Error500InternalServerError("internal server error"))
 			}()
 			next.ServeHTTP(w, r)
 		})
 	}
 }
 
-func writeProblem(w http.ResponseWriter, se huma.StatusError) {
+func writeProblem(ctx context.Context, log *slog.Logger, w http.ResponseWriter, se huma.StatusError) {
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(se.GetStatus())
-	//nolint:errcheck,errchkjson // best effort: the status line is already sent.
-	_ = json.NewEncoder(w).Encode(se)
+	if err := json.NewEncoder(w).Encode(se); err != nil {
+		log.WarnContext(ctx, "write problem response", slog.Any("error", err))
+	}
 }

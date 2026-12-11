@@ -161,7 +161,6 @@ func (h *handler) delete(ctx context.Context, in *getUserInput) (*deleteUserOutp
 	return &deleteUserOutput{}, nil
 }
 
-// toUser always emits UTC: the generated client's z.iso.datetime() accepts only a 'Z' suffix.
 func toUser(u db.User) User {
 	return User{ID: u.ID, Email: u.Email, Name: u.Name, Role: u.Role, CreatedAt: u.CreatedAt.UTC(), UpdatedAt: u.UpdatedAt.UTC()}
 }

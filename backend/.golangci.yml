@@ -24,11 +24,10 @@ linters:
     exhaustive:
       default-signifies-exhaustive: false
     wrapcheck:
-      # Errors from our own packages are already wrapped with context.
       ignore-package-globs:
         - github.com/raipod/raipod/backend/*
-        # Huma constructors return ready-made API errors.
         - github.com/danielgtaylor/huma/v2
+        - log/slog
     forbidigo:
       forbid:
         - pattern: ^panic$
@@ -44,7 +43,7 @@ linters:
       rules:
         features-isolated:
           list-mode: lax
-          files: ["**/internal/features/**", "!**/*_test.go"] # tests are external (package x_test) and import their own feature
+          files: ["**/internal/features/**", "!**/*_test.go"]
           deny:
             - pkg: github.com/raipod/raipod/backend/internal/features
               desc: features must not import other features (shared code belongs in internal/platform)

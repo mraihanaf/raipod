@@ -1,5 +1,3 @@
-// Package redis is the ONLY package allowed to import go-redis. Redis is a cache:
-// callers must tolerate failures and fall back to Postgres.
 package redis
 
 import (

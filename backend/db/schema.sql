@@ -1,7 +1,3 @@
--- SOURCE OF TRUTH for the database schema.
--- Edit this file, then run `make migrate-diff name=<change>` to produce a migration
--- and `make generate` to refresh sqlc output.
-
 CREATE TYPE user_role AS ENUM ('admin', 'member');
 
 CREATE TABLE users (

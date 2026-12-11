@@ -94,7 +94,6 @@ func TestGetUser(t *testing.T) {
 		if _, err := f.svc.GetUser(t.Context(), u.ID); err != nil {
 			t.Fatal(err)
 		}
-		// Remove the row behind the service's back: only the cache can answer now.
 		if _, err := f.q.DeleteUser(t.Context(), u.ID); err != nil {
 			t.Fatal(err)
 		}
@@ -146,7 +145,6 @@ func TestUpdateUser(t *testing.T) {
 			f := newFixture(t)
 			a := testutil.CreateUser(t, f.q, "a@example.com")
 			b := testutil.CreateUser(t, f.q, "b@example.com")
-			// Warm the cache so we can prove invalidation.
 			if _, err := f.svc.GetUser(t.Context(), a.ID); err != nil {
 				t.Fatal(err)
 			}

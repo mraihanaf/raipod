@@ -31,12 +31,12 @@ export const zUpdateUserBody = z.object({
 });
 
 export const zUser = z.object({
-    createdAt: z.iso.datetime(),
+    createdAt: z.iso.datetime({ offset: true }),
     email: z.email(),
     id: z.int().gte(1),
     name: z.string(),
     role: z.enum(['admin', 'member']),
-    updatedAt: z.iso.datetime()
+    updatedAt: z.iso.datetime({ offset: true })
 });
 
 export const zUserList = z.object({

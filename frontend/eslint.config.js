@@ -59,7 +59,6 @@ export default [
     },
   },
   {
-    // The only place that may touch Base UI.
     files: ['src/components/ui/**'],
     rules: {
       'no-restricted-imports': [
@@ -82,7 +81,6 @@ export default [
     },
   },
   {
-    // The only place that may configure the generated client.
     files: ['src/api/client.ts'],
     rules: { 'no-restricted-imports': 'off' },
   },

@@ -19,7 +19,6 @@ test('create a user through the UI and see it in the list', async ({
   await expect(page.getByRole('link', { name })).toBeVisible()
   await expect(page.getByRole('cell', { name: email })).toBeVisible()
 
-  // Detail page (second read is served from Redis; see backend logs: "user cache hit").
   await page.getByRole('link', { name }).click()
   await expect(page.getByRole('heading', { name })).toBeVisible()
 })

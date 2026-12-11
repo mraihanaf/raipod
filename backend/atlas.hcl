@@ -1,5 +1,3 @@
-// Atlas config: db/schema.sql (desired state) -> db/migrations (versioned).
-// `dev` is a throwaway database Atlas uses to compute diffs; it never touches real data.
 variable "database_url" {
   type    = string
   default = getenv("DATABASE_URL")

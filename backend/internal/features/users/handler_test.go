@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log/slog"
 	"net/http"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -79,7 +80,6 @@ func TestUserLifecycleHTTP(t *testing.T) {
 	if err := json.Unmarshal(resp.Body.Bytes(), &created); err != nil {
 		t.Fatal(err)
 	}
-	// Timestamps must be UTC ("Z"): the generated Zod datetime validator rejects offsets.
 	var raw struct {
 		CreatedAt string `json:"createdAt"`
 	}
@@ -130,6 +130,5 @@ func TestNotFoundHTTP(t *testing.T) {
 }
 
 func itoa(n int64) string {
-	b, _ := json.Marshal(n) //nolint:errchkjson // int64 always marshals
-	return string(b)
+	return strconv.FormatInt(n, 10)
 }

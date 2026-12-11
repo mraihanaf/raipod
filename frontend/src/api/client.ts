@@ -7,5 +7,4 @@ export function configureApiClient(
   client.setConfig({ baseUrl })
 }
 
-/** Re-exported so features never reach into generated internals. */
 export { client as apiClient }

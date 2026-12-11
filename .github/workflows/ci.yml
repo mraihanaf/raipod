@@ -41,7 +41,6 @@ jobs:
       - run: make setup
       - run: pnpm -C frontend exec playwright install --with-deps chromium
 
-      # check + migrate-lint + e2e. Fails if any generated file is stale.
       - run: make ci
         env:
           CI: "true"
