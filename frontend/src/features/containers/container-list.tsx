@@ -242,7 +242,15 @@ export function ContainerList({
               const renew = autoRenew[row.name] ?? row.autoRenew
               return (
                 <tr key={row.name}>
-                  <Td className="font-medium whitespace-nowrap">{row.name}</Td>
+                  <Td className="font-medium whitespace-nowrap">
+                    <Link
+                      to="/containers/$containerId"
+                      params={{ containerId: row.name }}
+                      className="hover:underline"
+                    >
+                      {row.name}
+                    </Link>
+                  </Td>
                   {show('Type') ? (
                     <Td>
                       <span className="text-rd-muted">{row.type}</span>

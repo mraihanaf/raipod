@@ -47,7 +47,7 @@ export const platformNav: ReadonlyArray<NavItem> = [
 export const settingsNav: ReadonlyArray<NavItem> = [
   { label: 'Billing', to: '/billing', icon: CreditCardIcon },
   {
-    label: 'Setting',
+    label: 'Settings',
     to: '/settings',
     icon: GearIcon,
     children: [
@@ -55,7 +55,6 @@ export const settingsNav: ReadonlyArray<NavItem> = [
       { label: 'Account', to: '/settings/account' },
       { label: 'Appearance', to: '/settings/appearance' },
       { label: 'Notifications', to: '/settings/notifications' },
-      { label: 'Display', to: '/settings/display' },
     ],
   },
   { label: 'Support', to: '/support', icon: LifebuoyIcon },

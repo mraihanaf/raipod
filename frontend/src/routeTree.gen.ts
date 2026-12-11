@@ -33,7 +33,6 @@ import { Route as AppDomainsNewRouteImport } from './routes/_app/domains/new'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppSettingsAccountRouteImport } from './routes/_app/settings/account'
 import { Route as AppSettingsAppearanceRouteImport } from './routes/_app/settings/appearance'
-import { Route as AppSettingsDisplayRouteImport } from './routes/_app/settings/display'
 import { Route as AppSettingsNotificationsRouteImport } from './routes/_app/settings/notifications'
 import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile'
 import { Route as AppUsersIndexRouteImport } from './routes/_app/users/index'
@@ -162,11 +161,6 @@ const AppSettingsAppearanceRoute = AppSettingsAppearanceRouteImport.update({
   path: '/appearance',
   getParentRoute: () => AppSettingsRoute,
 } as any)
-const AppSettingsDisplayRoute = AppSettingsDisplayRouteImport.update({
-  id: '/display',
-  path: '/display',
-  getParentRoute: () => AppSettingsRoute,
-} as any)
 const AppSettingsNotificationsRoute =
   AppSettingsNotificationsRouteImport.update({
     id: '/notifications',
@@ -228,7 +222,6 @@ export interface FileRoutesByFullPath {
   '/domains/new': typeof AppDomainsNewRoute
   '/settings/account': typeof AppSettingsAccountRoute
   '/settings/appearance': typeof AppSettingsAppearanceRoute
-  '/settings/display': typeof AppSettingsDisplayRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
   '/settings/profile': typeof AppSettingsProfileRoute
   '/users/$userId': typeof AppUsersUserIdRoute
@@ -260,7 +253,6 @@ export interface FileRoutesByTo {
   '/domains/new': typeof AppDomainsNewRoute
   '/settings/account': typeof AppSettingsAccountRoute
   '/settings/appearance': typeof AppSettingsAppearanceRoute
-  '/settings/display': typeof AppSettingsDisplayRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
   '/settings/profile': typeof AppSettingsProfileRoute
   '/users/$userId': typeof AppUsersUserIdRoute
@@ -296,7 +288,6 @@ export interface FileRoutesById {
   '/_app/domains/new': typeof AppDomainsNewRoute
   '/_app/settings/account': typeof AppSettingsAccountRoute
   '/_app/settings/appearance': typeof AppSettingsAppearanceRoute
-  '/_app/settings/display': typeof AppSettingsDisplayRoute
   '/_app/settings/notifications': typeof AppSettingsNotificationsRoute
   '/_app/settings/profile': typeof AppSettingsProfileRoute
   '/_app/users/$userId': typeof AppUsersUserIdRoute
@@ -331,7 +322,6 @@ export interface FileRouteTypes {
     | '/domains/new'
     | '/settings/account'
     | '/settings/appearance'
-    | '/settings/display'
     | '/settings/notifications'
     | '/settings/profile'
     | '/users/$userId'
@@ -363,7 +353,6 @@ export interface FileRouteTypes {
     | '/domains/new'
     | '/settings/account'
     | '/settings/appearance'
-    | '/settings/display'
     | '/settings/notifications'
     | '/settings/profile'
     | '/users/$userId'
@@ -398,7 +387,6 @@ export interface FileRouteTypes {
     | '/_app/domains/new'
     | '/_app/settings/account'
     | '/_app/settings/appearance'
-    | '/_app/settings/display'
     | '/_app/settings/notifications'
     | '/_app/settings/profile'
     | '/_app/users/$userId'
@@ -589,13 +577,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsAppearanceRouteImport
       parentRoute: typeof AppSettingsRoute
     }
-    '/_app/settings/display': {
-      id: '/_app/settings/display'
-      path: '/display'
-      fullPath: '/settings/display'
-      preLoaderRoute: typeof AppSettingsDisplayRouteImport
-      parentRoute: typeof AppSettingsRoute
-    }
     '/_app/settings/notifications': {
       id: '/_app/settings/notifications'
       path: '/notifications'
@@ -658,7 +639,6 @@ declare module '@tanstack/react-router' {
 interface AppSettingsRouteChildren {
   AppSettingsAccountRoute: typeof AppSettingsAccountRoute
   AppSettingsAppearanceRoute: typeof AppSettingsAppearanceRoute
-  AppSettingsDisplayRoute: typeof AppSettingsDisplayRoute
   AppSettingsNotificationsRoute: typeof AppSettingsNotificationsRoute
   AppSettingsProfileRoute: typeof AppSettingsProfileRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
@@ -667,7 +647,6 @@ interface AppSettingsRouteChildren {
 const AppSettingsRouteChildren: AppSettingsRouteChildren = {
   AppSettingsAccountRoute: AppSettingsAccountRoute,
   AppSettingsAppearanceRoute: AppSettingsAppearanceRoute,
-  AppSettingsDisplayRoute: AppSettingsDisplayRoute,
   AppSettingsNotificationsRoute: AppSettingsNotificationsRoute,
   AppSettingsProfileRoute: AppSettingsProfileRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,

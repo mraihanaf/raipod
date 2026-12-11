@@ -58,12 +58,12 @@ describe('AppSidebar', () => {
     expect(screen.getByRole('link', { name: 'VPS' })).toBeInTheDocument()
   })
 
-  it('starts with Containers open and Setting closed, and toggles groups', async () => {
+  it('starts with Containers open and Settings closed, and toggles groups', async () => {
     renderSidebar(false)
     const user = userEvent.setup()
 
     const containers = await screen.findByRole('button', { name: 'Containers' })
-    const setting = screen.getByRole('button', { name: 'Setting' })
+    const setting = screen.getByRole('button', { name: 'Settings' })
     expect(containers).toHaveAttribute('aria-expanded', 'true')
     expect(setting).toHaveAttribute('aria-expanded', 'false')
 

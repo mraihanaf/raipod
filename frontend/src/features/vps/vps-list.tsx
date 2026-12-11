@@ -198,7 +198,15 @@ export function VpsList({
               const renew = autoRenew[server.name] ?? server.autoRenew
               return (
                 <tr key={server.name}>
-                  <Td className="font-medium">{server.name}</Td>
+                  <Td className="font-medium">
+                    <Link
+                      to="/vps/$vpsId"
+                      params={{ vpsId: server.name }}
+                      className="hover:underline"
+                    >
+                      {server.name}
+                    </Link>
+                  </Td>
                   {shows('ip') ? (
                     <Td>
                       <span className="text-rd-muted">{server.ip}</span>

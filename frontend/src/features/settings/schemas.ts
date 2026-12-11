@@ -30,22 +30,6 @@ export const appearanceSchema = z.object({
   theme: z.enum(['light', 'dark']),
 })
 
-export const sidebarItems = [
-  'recents',
-  'home',
-  'applications',
-  'desktop',
-  'downloads',
-  'documents',
-] as const
-export type SidebarItem = (typeof sidebarItems)[number]
-
-export const displaySchema = z.object({
-  items: z
-    .array(z.enum(sidebarItems))
-    .min(1, 'You have to select at least one item.'),
-})
-
 export const notifyOptions = ['all', 'mentions', 'none'] as const
 export type NotifyOption = (typeof notifyOptions)[number]
 
@@ -62,5 +46,4 @@ export type ProfileValues = z.infer<typeof profileSchema>
 export type MarketingValues = z.infer<typeof marketingSchema>
 export type AccountValues = z.infer<typeof accountSchema>
 export type AppearanceValues = z.infer<typeof appearanceSchema>
-export type DisplayValues = z.infer<typeof displaySchema>
 export type NotificationsValues = z.infer<typeof notificationsSchema>

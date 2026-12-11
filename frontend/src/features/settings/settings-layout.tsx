@@ -7,7 +7,6 @@ const sections = [
   { to: '/settings/account', label: 'Account' },
   { to: '/settings/appearance', label: 'Appearance' },
   { to: '/settings/notifications', label: 'Notifications' },
-  { to: '/settings/display', label: 'Display' },
 ] as const
 
 /** Settings page frame: header, section nav (row on mobile, column at lg+), section content. */
