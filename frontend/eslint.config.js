@@ -6,6 +6,8 @@ import pluginRouter from '@tanstack/eslint-plugin-router'
 
 const baseUiMessage =
   'Only src/components/ui/** may import @base-ui/react. Wrap it in a component there and import that.'
+const relativeMessage =
+  'Import with the #/ alias (for example #/features/users/user-form), not deep relative paths.'
 const genMessage =
   'Do not import generated internals. Use `#/api/gen` (SDK/types), `#/api/gen/zod.gen` or `#/api/gen/@tanstack/react-query.gen`. The client is configured only in src/api/client.ts.'
 
@@ -44,6 +46,10 @@ export default [
               message: baseUiMessage,
             },
             {
+              group: ['../*'],
+              message: relativeMessage,
+            },
+            {
               group: [
                 '**/api/gen/client.gen',
                 '**/api/gen/sdk.gen',
@@ -65,6 +71,10 @@ export default [
         'error',
         {
           patterns: [
+            {
+              group: ['../*'],
+              message: relativeMessage,
+            },
             {
               group: [
                 '**/api/gen/client.gen',

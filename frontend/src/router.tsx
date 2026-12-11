@@ -12,7 +12,7 @@ export function createAppRouter(queryClient: QueryClient) {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreload: 'intent',
-    // Query owns caching; the router should always ask it (ensureQueryData is cheap).
+    // Query owns caching; the router should always ask it (prefetchQuery skips fresh data).
     defaultPreloadStaleTime: 0,
   })
 }

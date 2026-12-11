@@ -15,7 +15,7 @@ operations. Template: `src/features/users`, `src/routes/users`.
 
 ## 2. Routes `src/routes/orders/*` (see add-route skill)
 - `index.tsx` (`validateSearch`, loader, `<OrderList/>`), `$orderId.tsx`, `new.tsx`.
-- Loader: `context.queryClient.ensureQueryData(<generated>Options(...)).catch(() => undefined)`.
+- Loader: `context.queryClient.prefetchQuery(<generated>Options(...))`.
 - `pnpm gen` regenerates `routeTree.gen.ts`; commit it.
 
 ## 3. Tests

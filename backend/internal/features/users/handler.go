@@ -72,6 +72,8 @@ type handler struct {
 
 // Register adds the users operations to api. OperationIDs are part of the public
 // contract (they become generated frontend function names): never rename casually.
+// Register only stores svc, so a nil svc is valid when the routes are registered
+// just to render the OpenAPI spec (see app.DumpOpenAPI). Such handlers must not be served.
 func Register(api huma.API, svc *Service, log *slog.Logger) {
 	h := &handler{svc: svc, log: log}
 	huma.Register(api, huma.Operation{

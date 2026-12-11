@@ -17,7 +17,7 @@ Run `make generate` (repo root) first if the API changed so `src/api/gen` is cur
    - `createFileRoute('/path')({ ... })`: the plugin fixes the path string on generation
    - `validateSearch`: Zod; derive from the generated query schema (`zListXQuery.pick(...)`)
    - `loaderDeps` + `loader: ({ context, deps }) =>
-context.queryClient.ensureQueryData(<generated>Options(...)).catch(() => undefined)`
+context.queryClient.prefetchQuery(<generated>Options(...))`
    - `params.parse/stringify` with Zod for numeric ids
    - `component`: render ONE feature component, passing props. No layout/data logic here.
 3. **Navigation:** typed `<Link to="/users/$userId" params={{ userId }} />`; pagination via

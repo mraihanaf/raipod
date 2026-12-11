@@ -11,9 +11,9 @@ export const Route = createFileRoute('/users/$userId')({
     stringify: ({ userId }) => ({ userId: String(userId) }),
   },
   loader: ({ context, params }) =>
-    context.queryClient
-      .ensureQueryData(getUserOptions({ path: { id: params.userId } }))
-      .catch(() => undefined),
+    context.queryClient.prefetchQuery(
+      getUserOptions({ path: { id: params.userId } }),
+    ),
   component: UserDetailPage,
 })
 

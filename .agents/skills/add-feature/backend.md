@@ -27,7 +27,7 @@ Work in `backend/`. Template: `internal/features/users`.
 ## 4. Wire up
 - `app/deps.go`: add the service to `Deps` and `NewDeps`.
 - `app/server.go`: call `orders.Register(...)` in `registerAPI` (and keep `DumpOpenAPI` working
-  without infrastructure).
+  without infrastructure: it passes a nil service, so `Register` must only store `svc`, never call it).
 
 ## 5. Verify
 `make -C backend check` (generate -> generated-diff -> lint -> test). Rename-safety: a changed

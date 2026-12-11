@@ -20,10 +20,8 @@ import (
 	"github.com/go-chi/cors"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 
-	"github.com/raipod/raipod/backend/internal/db"
 	"github.com/raipod/raipod/backend/internal/features/users"
 	"github.com/raipod/raipod/backend/internal/platform/httpx"
-	rediscache "github.com/raipod/raipod/backend/internal/platform/redis"
 	"github.com/raipod/raipod/backend/internal/platform/telemetry"
 )
 
@@ -64,7 +62,7 @@ func Run(ctx context.Context) error {
 	}
 	errCh := make(chan error, 1)
 	go func() {
-		log.Info("http server listening", slog.String("addr", cfg.HTTPAddr))
+		log.InfoContext(ctx, "http server listening", slog.String("addr", cfg.HTTPAddr))
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}
@@ -75,7 +73,7 @@ func Run(ctx context.Context) error {
 	case err := <-errCh:
 		return fmt.Errorf("http server: %w", err)
 	case <-ctx.Done():
-		log.Info("shutting down")
+		log.InfoContext(ctx, "shutting down")
 	}
 
 	shutCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), shutdownTimeout)
@@ -91,7 +89,7 @@ func Run(ctx context.Context) error {
 // DumpOpenAPI writes the OpenAPI 3.1 spec as YAML without touching any infrastructure.
 func DumpOpenAPI(w io.Writer) error {
 	api := newAPI(chi.NewMux())
-	registerAPI(api, users.NewService(db.New(nil), rediscache.NewCache[db.User](nil, ""), slog.New(slog.DiscardHandler)), slog.New(slog.DiscardHandler))
+	registerAPI(api, nil, slog.New(slog.DiscardHandler))
 	out, err := api.OpenAPI().YAML()
 	if err != nil {
 		return fmt.Errorf("render openapi: %w", err)

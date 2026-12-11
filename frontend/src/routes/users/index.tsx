@@ -7,9 +7,9 @@ export const Route = createFileRoute('/users/')({
   validateSearch: zListUsersQuery.pick({ after: true }),
   loaderDeps: ({ search }) => ({ after: search.after }),
   loader: ({ context, deps }) =>
-    context.queryClient
-      .ensureQueryData(listUsersOptions({ query: { after: deps.after } }))
-      .catch(() => undefined),
+    context.queryClient.prefetchQuery(
+      listUsersOptions({ query: { after: deps.after } }),
+    ),
   component: UsersPage,
 })
 

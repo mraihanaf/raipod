@@ -20,6 +20,11 @@ linters:
     - revive
     - gocritic
     - forbidigo
+    - nolintlint
+    - gochecknoinits
+    - gochecknoglobals
+    - sloglint
+    - containedctx
   settings:
     exhaustive:
       default-signifies-exhaustive: false
@@ -32,8 +37,15 @@ linters:
       forbid:
         - pattern: ^panic$
           msg: "do not panic; return an error (only package main may exit the process)"
+    nolintlint:
+      allow-unused: false
+      require-explanation: true
+      require-specific: true
+    sloglint:
+      context: scope
     revive:
       rules:
+        - name: context-as-argument
         - name: exported
         - name: error-return
         - name: error-naming
@@ -76,7 +88,7 @@ linters:
       - internal/db
     rules:
       - path: _test\.go
-        linters: [gosec, wrapcheck]
+        linters: [gosec, wrapcheck, gochecknoglobals]
       - path: cmd/
         linters: [forbidigo]
       - path: internal/testutil/
