@@ -7,14 +7,14 @@ function ToastList() {
     <BaseToast.Root
       key={toast.id}
       toast={toast}
-      className="rounded-md bg-slate-900 px-4 py-3 text-sm text-white shadow-lg"
+      className="relative rounded-lg border border-rd-border bg-rd-card px-4 py-3 pr-8 text-sm text-rd-text shadow-lg"
     >
       <BaseToast.Content>
         <BaseToast.Title className="font-medium" />
-        <BaseToast.Description className="text-slate-300" />
+        <BaseToast.Description className="text-rd-muted" />
         <BaseToast.Close
           aria-label="Dismiss"
-          className="absolute top-2 right-2 text-slate-400"
+          className="absolute top-2 right-2 text-rd-muted"
         >
           ×
         </BaseToast.Close>

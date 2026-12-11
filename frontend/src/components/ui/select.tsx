@@ -1,4 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
+import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react'
 import { cn } from '#/lib/cn'
 
 export interface SelectOption<T extends string> {
@@ -13,6 +14,7 @@ export interface SelectProps<T extends string> {
   name?: string
   disabled?: boolean
   className?: string
+  'aria-label'?: string
 }
 
 export function Select<T extends string>({
@@ -22,6 +24,7 @@ export function Select<T extends string>({
   name,
   disabled,
   className,
+  'aria-label': ariaLabel,
 }: SelectProps<T>) {
   return (
     <BaseSelect.Root
@@ -34,28 +37,33 @@ export function Select<T extends string>({
       }}
     >
       <BaseSelect.Trigger
+        aria-label={ariaLabel}
         className={cn(
-          'flex w-full items-center justify-between rounded-md px-3 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-slate-300',
-          'focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none data-[invalid]:ring-red-500',
+          'flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-rd-border bg-transparent px-3 text-sm text-rd-text',
+          'focus-visible:border-rd-muted focus-visible:outline-none data-[invalid]:border-rd-err',
           className,
         )}
       >
         <BaseSelect.Value />
-        <BaseSelect.Icon aria-hidden>▾</BaseSelect.Icon>
+        <BaseSelect.Icon className="text-rd-muted">
+          <CaretDownIcon size={14} aria-hidden />
+        </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner sideOffset={4} className="z-50">
-          <BaseSelect.Popup className="min-w-[var(--anchor-width)] rounded-md bg-white py-1 shadow-lg ring-1 ring-slate-200">
+          <BaseSelect.Popup className="min-w-[var(--anchor-width)] rounded-lg border border-rd-border bg-rd-card p-1 text-rd-text shadow-lg">
             <BaseSelect.List>
               {options.map((o) => (
                 <BaseSelect.Item
                   key={o.value}
                   value={o.value}
-                  className="flex cursor-default items-center gap-2 px-3 py-1.5 text-sm data-[highlighted]:bg-indigo-50"
+                  className="flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-rd-neutral-bg"
                 >
-                  <BaseSelect.ItemIndicator aria-hidden>
-                    ✓
-                  </BaseSelect.ItemIndicator>
+                  <span className="flex w-4 justify-center">
+                    <BaseSelect.ItemIndicator>
+                      <CheckIcon size={14} aria-hidden />
+                    </BaseSelect.ItemIndicator>
+                  </span>
                   <BaseSelect.ItemText>{o.label}</BaseSelect.ItemText>
                 </BaseSelect.Item>
               ))}

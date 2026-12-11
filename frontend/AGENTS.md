@@ -20,31 +20,32 @@ src/api/errors.ts    problem+json -> TanStack Form errors.
 
 ## Rules
 
-1. **Routes stay thin.** A route file declares `validateSearch`, `loader`, and renders one
+1. use `vercel-composition-patterns` and `vercel-react-best-practices` skill.
+2. **Routes stay thin.** A route file declares `validateSearch`, `loader`, and renders one
    feature component. No JSX layout logic or data shaping in `routes/`.
-2. **UI lives in `features/`.** Feature components never import each other's internals.
-3. **Only `components/ui` touches `@base-ui/react`** (ESLint). Need a new primitive? Add a
+3. **UI lives in `features/`.** Feature components never import each other's internals.
+4. **Only `components/ui` touches `@base-ui/react`** (ESLint). Need a new primitive? Add a
    wrapper there.
-4. **Never hand-write `fetch` or query keys.** Use generated `listUsersOptions(...)`,
+5. **Never hand-write `fetch` or query keys.** Use generated `listUsersOptions(...)`,
    `createUserMutation()`, `listUsersQueryKey()` from `#/api/gen/@tanstack/react-query.gen`.
    Import SDK types from `#/api/gen` and Zod schemas from `#/api/gen/zod.gen`. Nothing else
    under `api/gen` may be imported (ESLint).
-5. **Forms validate with the generated Zod schema** (`zCreateUserBody`). `schemas.ts` holds
+6. **Forms validate with the generated Zod schema** (`zCreateUserBody`). `schemas.ts` holds
    only UI-only extensions (`.extend`, `.refine`), never copies of server rules.
-6. **Server errors:** on mutation failure call `toFormErrors(error)` and
+7. **Server errors:** on mutation failure call `toFormErrors(error)` and
    `formApi.setErrorMap({ onSubmit: ... })` so 422s land on fields and others on the form.
-7. **Every query renders loading, empty and error states** (`LoadingState`, `EmptyState`,
+8. **Every query renders loading, empty and error states** (`LoadingState`, `EmptyState`,
    `ErrorState` with retry). Mutations surface errors too.
-8. **Loaders** call `queryClient.prefetchQuery(<generated>Options(...))`. It never rejects, so
+9. **Loaders** call `queryClient.prefetchQuery(<generated>Options(...))`. It never rejects, so
    a failed fetch does not block navigation; the component shows the error.
-9. **Search params** are validated with Zod through `validateSearch` (derive from the
+10. **Search params** are validated with Zod through `validateSearch` (derive from the
    generated query schema when possible). Pagination state lives in the URL.
-10. **TypeScript strictness is on** (`tsc`: `noUncheckedIndexedAccess`,
+11. **TypeScript strictness is on** (`tsc`: `noUncheckedIndexedAccess`,
     `exactOptionalPropertyTypes`). No `any`, no `!` non-null assertions (ESLint), no
     `@ts-ignore`. Narrow instead.
-11. Tests: Vitest + Testing Library for behavior (use `renderWithProviders`, stub the API by
+12. Tests: Vitest + Testing Library for behavior (use `renderWithProviders`, stub the API by
     `apiClient.setConfig({ fetch })`). Playwright e2e in `tests/e2e` hits the real backend.
-12. Import with the `#/` alias (`#/features/users/user-form`), not `../` paths (ESLint).
+13. Import with the `#/` alias (`#/features/users/user-form`), not `../` paths (ESLint).
 
 ## Changing the API contract
 

@@ -10,63 +10,413 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as UsersIndexRouteImport } from './routes/users/index'
-import { Route as UsersUserIdRouteImport } from './routes/users/$userId'
-import { Route as UsersNewRouteImport } from './routes/users/new'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as AppAiRouteImport } from './routes/_app/ai'
+import { Route as AppBillingRouteImport } from './routes/_app/billing'
+import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as AppSupportRouteImport } from './routes/_app/support'
+import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
+import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
+import { Route as AppContainersIndexRouteImport } from './routes/_app/containers/index'
+import { Route as AppContainersContainerIdRouteImport } from './routes/_app/containers/$containerId'
+import { Route as AppContainersImagesRouteImport } from './routes/_app/containers/images'
+import { Route as AppContainersNewRouteImport } from './routes/_app/containers/new'
+import { Route as AppContainersVolumesRouteImport } from './routes/_app/containers/volumes'
+import { Route as AppDatabasesIndexRouteImport } from './routes/_app/databases/index'
+import { Route as AppDatabasesDatabaseIdRouteImport } from './routes/_app/databases/$databaseId'
+import { Route as AppDatabasesNewRouteImport } from './routes/_app/databases/new'
+import { Route as AppDomainsIndexRouteImport } from './routes/_app/domains/index'
+import { Route as AppDomainsDomainIdRouteImport } from './routes/_app/domains/$domainId'
+import { Route as AppDomainsNewRouteImport } from './routes/_app/domains/new'
+import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
+import { Route as AppSettingsAccountRouteImport } from './routes/_app/settings/account'
+import { Route as AppSettingsAppearanceRouteImport } from './routes/_app/settings/appearance'
+import { Route as AppSettingsDisplayRouteImport } from './routes/_app/settings/display'
+import { Route as AppSettingsNotificationsRouteImport } from './routes/_app/settings/notifications'
+import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile'
+import { Route as AppUsersIndexRouteImport } from './routes/_app/users/index'
+import { Route as AppUsersUserIdRouteImport } from './routes/_app/users/$userId'
+import { Route as AppUsersNewRouteImport } from './routes/_app/users/new'
+import { Route as AppVpsIndexRouteImport } from './routes/_app/vps/index'
+import { Route as AppVpsVpsIdRouteImport } from './routes/_app/vps/$vpsId'
+import { Route as AppVpsNewRouteImport } from './routes/_app/vps/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersIndexRoute = UsersIndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAiRoute = AppAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBillingRoute = AppBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSupportRoute = AppSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AppRoute,
+} as any)
+const AuthSignInRoute = AuthSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSignUpRoute = AuthSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AppContainersIndexRoute = AppContainersIndexRouteImport.update({
+  id: '/containers/',
+  path: '/containers/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContainersContainerIdRoute =
+  AppContainersContainerIdRouteImport.update({
+    id: '/containers/$containerId',
+    path: '/containers/$containerId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppContainersImagesRoute = AppContainersImagesRouteImport.update({
+  id: '/containers/images',
+  path: '/containers/images',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContainersNewRoute = AppContainersNewRouteImport.update({
+  id: '/containers/new',
+  path: '/containers/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContainersVolumesRoute = AppContainersVolumesRouteImport.update({
+  id: '/containers/volumes',
+  path: '/containers/volumes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDatabasesIndexRoute = AppDatabasesIndexRouteImport.update({
+  id: '/databases/',
+  path: '/databases/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDatabasesDatabaseIdRoute = AppDatabasesDatabaseIdRouteImport.update({
+  id: '/databases/$databaseId',
+  path: '/databases/$databaseId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDatabasesNewRoute = AppDatabasesNewRouteImport.update({
+  id: '/databases/new',
+  path: '/databases/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDomainsIndexRoute = AppDomainsIndexRouteImport.update({
+  id: '/domains/',
+  path: '/domains/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDomainsDomainIdRoute = AppDomainsDomainIdRouteImport.update({
+  id: '/domains/$domainId',
+  path: '/domains/$domainId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDomainsNewRoute = AppDomainsNewRouteImport.update({
+  id: '/domains/new',
+  path: '/domains/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppSettingsRoute,
+} as any)
+const AppSettingsAccountRoute = AppSettingsAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AppSettingsRoute,
+} as any)
+const AppSettingsAppearanceRoute = AppSettingsAppearanceRouteImport.update({
+  id: '/appearance',
+  path: '/appearance',
+  getParentRoute: () => AppSettingsRoute,
+} as any)
+const AppSettingsDisplayRoute = AppSettingsDisplayRouteImport.update({
+  id: '/display',
+  path: '/display',
+  getParentRoute: () => AppSettingsRoute,
+} as any)
+const AppSettingsNotificationsRoute =
+  AppSettingsNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AppSettingsRoute,
+  } as any)
+const AppSettingsProfileRoute = AppSettingsProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppSettingsRoute,
+} as any)
+const AppUsersIndexRoute = AppUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const UsersUserIdRoute = UsersUserIdRouteImport.update({
+const AppUsersUserIdRoute = AppUsersUserIdRouteImport.update({
   id: '/users/$userId',
   path: '/users/$userId',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const UsersNewRoute = UsersNewRouteImport.update({
+const AppUsersNewRoute = AppUsersNewRouteImport.update({
   id: '/users/new',
   path: '/users/new',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVpsIndexRoute = AppVpsIndexRouteImport.update({
+  id: '/vps/',
+  path: '/vps/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVpsVpsIdRoute = AppVpsVpsIdRouteImport.update({
+  id: '/vps/$vpsId',
+  path: '/vps/$vpsId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVpsNewRoute = AppVpsNewRouteImport.update({
+  id: '/vps/new',
+  path: '/vps/new',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/users/$userId': typeof UsersUserIdRoute
-  '/users/new': typeof UsersNewRoute
-  '/users/': typeof UsersIndexRoute
+  '/ai': typeof AppAiRoute
+  '/billing': typeof AppBillingRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/settings': typeof AppSettingsRouteWithChildren
+  '/support': typeof AppSupportRoute
+  '/sign-in': typeof AuthSignInRoute
+  '/sign-up': typeof AuthSignUpRoute
+  '/containers/$containerId': typeof AppContainersContainerIdRoute
+  '/containers/images': typeof AppContainersImagesRoute
+  '/containers/new': typeof AppContainersNewRoute
+  '/containers/volumes': typeof AppContainersVolumesRoute
+  '/databases/$databaseId': typeof AppDatabasesDatabaseIdRoute
+  '/databases/new': typeof AppDatabasesNewRoute
+  '/domains/$domainId': typeof AppDomainsDomainIdRoute
+  '/domains/new': typeof AppDomainsNewRoute
+  '/settings/account': typeof AppSettingsAccountRoute
+  '/settings/appearance': typeof AppSettingsAppearanceRoute
+  '/settings/display': typeof AppSettingsDisplayRoute
+  '/settings/notifications': typeof AppSettingsNotificationsRoute
+  '/settings/profile': typeof AppSettingsProfileRoute
+  '/users/$userId': typeof AppUsersUserIdRoute
+  '/users/new': typeof AppUsersNewRoute
+  '/vps/$vpsId': typeof AppVpsVpsIdRoute
+  '/vps/new': typeof AppVpsNewRoute
+  '/containers/': typeof AppContainersIndexRoute
+  '/databases/': typeof AppDatabasesIndexRoute
+  '/domains/': typeof AppDomainsIndexRoute
+  '/settings/': typeof AppSettingsIndexRoute
+  '/users/': typeof AppUsersIndexRoute
+  '/vps/': typeof AppVpsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/users/$userId': typeof UsersUserIdRoute
-  '/users/new': typeof UsersNewRoute
-  '/users': typeof UsersIndexRoute
+  '/ai': typeof AppAiRoute
+  '/billing': typeof AppBillingRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/support': typeof AppSupportRoute
+  '/sign-in': typeof AuthSignInRoute
+  '/sign-up': typeof AuthSignUpRoute
+  '/containers/$containerId': typeof AppContainersContainerIdRoute
+  '/containers/images': typeof AppContainersImagesRoute
+  '/containers/new': typeof AppContainersNewRoute
+  '/containers/volumes': typeof AppContainersVolumesRoute
+  '/databases/$databaseId': typeof AppDatabasesDatabaseIdRoute
+  '/databases/new': typeof AppDatabasesNewRoute
+  '/domains/$domainId': typeof AppDomainsDomainIdRoute
+  '/domains/new': typeof AppDomainsNewRoute
+  '/settings/account': typeof AppSettingsAccountRoute
+  '/settings/appearance': typeof AppSettingsAppearanceRoute
+  '/settings/display': typeof AppSettingsDisplayRoute
+  '/settings/notifications': typeof AppSettingsNotificationsRoute
+  '/settings/profile': typeof AppSettingsProfileRoute
+  '/users/$userId': typeof AppUsersUserIdRoute
+  '/users/new': typeof AppUsersNewRoute
+  '/vps/$vpsId': typeof AppVpsVpsIdRoute
+  '/vps/new': typeof AppVpsNewRoute
+  '/containers': typeof AppContainersIndexRoute
+  '/databases': typeof AppDatabasesIndexRoute
+  '/domains': typeof AppDomainsIndexRoute
+  '/settings': typeof AppSettingsIndexRoute
+  '/users': typeof AppUsersIndexRoute
+  '/vps': typeof AppVpsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/users/$userId': typeof UsersUserIdRoute
-  '/users/new': typeof UsersNewRoute
-  '/users/': typeof UsersIndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_auth': typeof AuthRouteWithChildren
+  '/_app/ai': typeof AppAiRoute
+  '/_app/billing': typeof AppBillingRoute
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/settings': typeof AppSettingsRouteWithChildren
+  '/_app/support': typeof AppSupportRoute
+  '/_auth/sign-in': typeof AuthSignInRoute
+  '/_auth/sign-up': typeof AuthSignUpRoute
+  '/_app/containers/$containerId': typeof AppContainersContainerIdRoute
+  '/_app/containers/images': typeof AppContainersImagesRoute
+  '/_app/containers/new': typeof AppContainersNewRoute
+  '/_app/containers/volumes': typeof AppContainersVolumesRoute
+  '/_app/databases/$databaseId': typeof AppDatabasesDatabaseIdRoute
+  '/_app/databases/new': typeof AppDatabasesNewRoute
+  '/_app/domains/$domainId': typeof AppDomainsDomainIdRoute
+  '/_app/domains/new': typeof AppDomainsNewRoute
+  '/_app/settings/account': typeof AppSettingsAccountRoute
+  '/_app/settings/appearance': typeof AppSettingsAppearanceRoute
+  '/_app/settings/display': typeof AppSettingsDisplayRoute
+  '/_app/settings/notifications': typeof AppSettingsNotificationsRoute
+  '/_app/settings/profile': typeof AppSettingsProfileRoute
+  '/_app/users/$userId': typeof AppUsersUserIdRoute
+  '/_app/users/new': typeof AppUsersNewRoute
+  '/_app/vps/$vpsId': typeof AppVpsVpsIdRoute
+  '/_app/vps/new': typeof AppVpsNewRoute
+  '/_app/containers/': typeof AppContainersIndexRoute
+  '/_app/databases/': typeof AppDatabasesIndexRoute
+  '/_app/domains/': typeof AppDomainsIndexRoute
+  '/_app/settings/': typeof AppSettingsIndexRoute
+  '/_app/users/': typeof AppUsersIndexRoute
+  '/_app/vps/': typeof AppVpsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/users/$userId' | '/users/new' | '/users/'
+  fullPaths:
+    | '/'
+    | '/ai'
+    | '/billing'
+    | '/dashboard'
+    | '/settings'
+    | '/support'
+    | '/sign-in'
+    | '/sign-up'
+    | '/containers/$containerId'
+    | '/containers/images'
+    | '/containers/new'
+    | '/containers/volumes'
+    | '/databases/$databaseId'
+    | '/databases/new'
+    | '/domains/$domainId'
+    | '/domains/new'
+    | '/settings/account'
+    | '/settings/appearance'
+    | '/settings/display'
+    | '/settings/notifications'
+    | '/settings/profile'
+    | '/users/$userId'
+    | '/users/new'
+    | '/vps/$vpsId'
+    | '/vps/new'
+    | '/containers/'
+    | '/databases/'
+    | '/domains/'
+    | '/settings/'
+    | '/users/'
+    | '/vps/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/users/$userId' | '/users/new' | '/users'
-  id: '__root__' | '/' | '/users/$userId' | '/users/new' | '/users/'
+  to:
+    | '/'
+    | '/ai'
+    | '/billing'
+    | '/dashboard'
+    | '/support'
+    | '/sign-in'
+    | '/sign-up'
+    | '/containers/$containerId'
+    | '/containers/images'
+    | '/containers/new'
+    | '/containers/volumes'
+    | '/databases/$databaseId'
+    | '/databases/new'
+    | '/domains/$domainId'
+    | '/domains/new'
+    | '/settings/account'
+    | '/settings/appearance'
+    | '/settings/display'
+    | '/settings/notifications'
+    | '/settings/profile'
+    | '/users/$userId'
+    | '/users/new'
+    | '/vps/$vpsId'
+    | '/vps/new'
+    | '/containers'
+    | '/databases'
+    | '/domains'
+    | '/settings'
+    | '/users'
+    | '/vps'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_auth'
+    | '/_app/ai'
+    | '/_app/billing'
+    | '/_app/dashboard'
+    | '/_app/settings'
+    | '/_app/support'
+    | '/_auth/sign-in'
+    | '/_auth/sign-up'
+    | '/_app/containers/$containerId'
+    | '/_app/containers/images'
+    | '/_app/containers/new'
+    | '/_app/containers/volumes'
+    | '/_app/databases/$databaseId'
+    | '/_app/databases/new'
+    | '/_app/domains/$domainId'
+    | '/_app/domains/new'
+    | '/_app/settings/account'
+    | '/_app/settings/appearance'
+    | '/_app/settings/display'
+    | '/_app/settings/notifications'
+    | '/_app/settings/profile'
+    | '/_app/users/$userId'
+    | '/_app/users/new'
+    | '/_app/vps/$vpsId'
+    | '/_app/vps/new'
+    | '/_app/containers/'
+    | '/_app/databases/'
+    | '/_app/domains/'
+    | '/_app/settings/'
+    | '/_app/users/'
+    | '/_app/vps/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  UsersUserIdRoute: typeof UsersUserIdRoute
-  UsersNewRoute: typeof UsersNewRoute
-  UsersIndexRoute: typeof UsersIndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  AuthRoute: typeof AuthRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -78,35 +428,323 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/': {
-      id: '/users/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/ai': {
+      id: '/_app/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AppAiRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/billing': {
+      id: '/_app/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof AppBillingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/support': {
+      id: '/_app/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof AppSupportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_auth/sign-in': {
+      id: '/_auth/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof AuthSignInRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/sign-up': {
+      id: '/_auth/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof AuthSignUpRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_app/containers/': {
+      id: '/_app/containers/'
+      path: '/containers'
+      fullPath: '/containers/'
+      preLoaderRoute: typeof AppContainersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/containers/$containerId': {
+      id: '/_app/containers/$containerId'
+      path: '/containers/$containerId'
+      fullPath: '/containers/$containerId'
+      preLoaderRoute: typeof AppContainersContainerIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/containers/images': {
+      id: '/_app/containers/images'
+      path: '/containers/images'
+      fullPath: '/containers/images'
+      preLoaderRoute: typeof AppContainersImagesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/containers/new': {
+      id: '/_app/containers/new'
+      path: '/containers/new'
+      fullPath: '/containers/new'
+      preLoaderRoute: typeof AppContainersNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/containers/volumes': {
+      id: '/_app/containers/volumes'
+      path: '/containers/volumes'
+      fullPath: '/containers/volumes'
+      preLoaderRoute: typeof AppContainersVolumesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/databases/': {
+      id: '/_app/databases/'
+      path: '/databases'
+      fullPath: '/databases/'
+      preLoaderRoute: typeof AppDatabasesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/databases/$databaseId': {
+      id: '/_app/databases/$databaseId'
+      path: '/databases/$databaseId'
+      fullPath: '/databases/$databaseId'
+      preLoaderRoute: typeof AppDatabasesDatabaseIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/databases/new': {
+      id: '/_app/databases/new'
+      path: '/databases/new'
+      fullPath: '/databases/new'
+      preLoaderRoute: typeof AppDatabasesNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/domains/': {
+      id: '/_app/domains/'
+      path: '/domains'
+      fullPath: '/domains/'
+      preLoaderRoute: typeof AppDomainsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/domains/$domainId': {
+      id: '/_app/domains/$domainId'
+      path: '/domains/$domainId'
+      fullPath: '/domains/$domainId'
+      preLoaderRoute: typeof AppDomainsDomainIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/domains/new': {
+      id: '/_app/domains/new'
+      path: '/domains/new'
+      fullPath: '/domains/new'
+      preLoaderRoute: typeof AppDomainsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/': {
+      id: '/_app/settings/'
+      path: '/'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AppSettingsIndexRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
+    '/_app/settings/account': {
+      id: '/_app/settings/account'
+      path: '/account'
+      fullPath: '/settings/account'
+      preLoaderRoute: typeof AppSettingsAccountRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
+    '/_app/settings/appearance': {
+      id: '/_app/settings/appearance'
+      path: '/appearance'
+      fullPath: '/settings/appearance'
+      preLoaderRoute: typeof AppSettingsAppearanceRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
+    '/_app/settings/display': {
+      id: '/_app/settings/display'
+      path: '/display'
+      fullPath: '/settings/display'
+      preLoaderRoute: typeof AppSettingsDisplayRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
+    '/_app/settings/notifications': {
+      id: '/_app/settings/notifications'
+      path: '/notifications'
+      fullPath: '/settings/notifications'
+      preLoaderRoute: typeof AppSettingsNotificationsRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
+    '/_app/settings/profile': {
+      id: '/_app/settings/profile'
+      path: '/profile'
+      fullPath: '/settings/profile'
+      preLoaderRoute: typeof AppSettingsProfileRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
+    '/_app/users/': {
+      id: '/_app/users/'
       path: '/users'
       fullPath: '/users/'
-      preLoaderRoute: typeof UsersIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppUsersIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/users/$userId': {
-      id: '/users/$userId'
+    '/_app/users/$userId': {
+      id: '/_app/users/$userId'
       path: '/users/$userId'
       fullPath: '/users/$userId'
-      preLoaderRoute: typeof UsersUserIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppUsersUserIdRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/users/new': {
-      id: '/users/new'
+    '/_app/users/new': {
+      id: '/_app/users/new'
       path: '/users/new'
       fullPath: '/users/new'
-      preLoaderRoute: typeof UsersNewRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppUsersNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vps/': {
+      id: '/_app/vps/'
+      path: '/vps'
+      fullPath: '/vps/'
+      preLoaderRoute: typeof AppVpsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vps/$vpsId': {
+      id: '/_app/vps/$vpsId'
+      path: '/vps/$vpsId'
+      fullPath: '/vps/$vpsId'
+      preLoaderRoute: typeof AppVpsVpsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vps/new': {
+      id: '/_app/vps/new'
+      path: '/vps/new'
+      fullPath: '/vps/new'
+      preLoaderRoute: typeof AppVpsNewRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppSettingsRouteChildren {
+  AppSettingsAccountRoute: typeof AppSettingsAccountRoute
+  AppSettingsAppearanceRoute: typeof AppSettingsAppearanceRoute
+  AppSettingsDisplayRoute: typeof AppSettingsDisplayRoute
+  AppSettingsNotificationsRoute: typeof AppSettingsNotificationsRoute
+  AppSettingsProfileRoute: typeof AppSettingsProfileRoute
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
+}
+
+const AppSettingsRouteChildren: AppSettingsRouteChildren = {
+  AppSettingsAccountRoute: AppSettingsAccountRoute,
+  AppSettingsAppearanceRoute: AppSettingsAppearanceRoute,
+  AppSettingsDisplayRoute: AppSettingsDisplayRoute,
+  AppSettingsNotificationsRoute: AppSettingsNotificationsRoute,
+  AppSettingsProfileRoute: AppSettingsProfileRoute,
+  AppSettingsIndexRoute: AppSettingsIndexRoute,
+}
+
+const AppSettingsRouteWithChildren = AppSettingsRoute._addFileChildren(
+  AppSettingsRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAiRoute: typeof AppAiRoute
+  AppBillingRoute: typeof AppBillingRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppSettingsRoute: typeof AppSettingsRouteWithChildren
+  AppSupportRoute: typeof AppSupportRoute
+  AppContainersContainerIdRoute: typeof AppContainersContainerIdRoute
+  AppContainersImagesRoute: typeof AppContainersImagesRoute
+  AppContainersNewRoute: typeof AppContainersNewRoute
+  AppContainersVolumesRoute: typeof AppContainersVolumesRoute
+  AppDatabasesDatabaseIdRoute: typeof AppDatabasesDatabaseIdRoute
+  AppDatabasesNewRoute: typeof AppDatabasesNewRoute
+  AppDomainsDomainIdRoute: typeof AppDomainsDomainIdRoute
+  AppDomainsNewRoute: typeof AppDomainsNewRoute
+  AppUsersUserIdRoute: typeof AppUsersUserIdRoute
+  AppUsersNewRoute: typeof AppUsersNewRoute
+  AppVpsVpsIdRoute: typeof AppVpsVpsIdRoute
+  AppVpsNewRoute: typeof AppVpsNewRoute
+  AppContainersIndexRoute: typeof AppContainersIndexRoute
+  AppDatabasesIndexRoute: typeof AppDatabasesIndexRoute
+  AppDomainsIndexRoute: typeof AppDomainsIndexRoute
+  AppUsersIndexRoute: typeof AppUsersIndexRoute
+  AppVpsIndexRoute: typeof AppVpsIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAiRoute: AppAiRoute,
+  AppBillingRoute: AppBillingRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppSettingsRoute: AppSettingsRouteWithChildren,
+  AppSupportRoute: AppSupportRoute,
+  AppContainersContainerIdRoute: AppContainersContainerIdRoute,
+  AppContainersImagesRoute: AppContainersImagesRoute,
+  AppContainersNewRoute: AppContainersNewRoute,
+  AppContainersVolumesRoute: AppContainersVolumesRoute,
+  AppDatabasesDatabaseIdRoute: AppDatabasesDatabaseIdRoute,
+  AppDatabasesNewRoute: AppDatabasesNewRoute,
+  AppDomainsDomainIdRoute: AppDomainsDomainIdRoute,
+  AppDomainsNewRoute: AppDomainsNewRoute,
+  AppUsersUserIdRoute: AppUsersUserIdRoute,
+  AppUsersNewRoute: AppUsersNewRoute,
+  AppVpsVpsIdRoute: AppVpsVpsIdRoute,
+  AppVpsNewRoute: AppVpsNewRoute,
+  AppContainersIndexRoute: AppContainersIndexRoute,
+  AppDatabasesIndexRoute: AppDatabasesIndexRoute,
+  AppDomainsIndexRoute: AppDomainsIndexRoute,
+  AppUsersIndexRoute: AppUsersIndexRoute,
+  AppVpsIndexRoute: AppVpsIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
+interface AuthRouteChildren {
+  AuthSignInRoute: typeof AuthSignInRoute
+  AuthSignUpRoute: typeof AuthSignUpRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthSignInRoute: AuthSignInRoute,
+  AuthSignUpRoute: AuthSignUpRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  UsersUserIdRoute: UsersUserIdRoute,
-  UsersNewRoute: UsersNewRoute,
-  UsersIndexRoute: UsersIndexRoute,
+  AppRoute: AppRouteWithChildren,
+  AuthRoute: AuthRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

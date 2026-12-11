@@ -35,7 +35,7 @@ export function UserDetail({
     if (problemStatus(query.error) === 404) {
       return (
         <EmptyState title="User not found">
-          <Link to="/users" className="text-indigo-600 underline">
+          <Link to="/users" className="text-rd-accent underline">
             Back to users
           </Link>
         </EmptyState>
@@ -54,17 +54,17 @@ export function UserDetail({
     <section>
       <h1 className="text-2xl font-semibold">{user.name}</h1>
       <dl className="mt-4 grid grid-cols-[8rem_1fr] gap-y-2 text-sm">
-        <dt className="text-slate-500">Email</dt>
+        <dt className="text-rd-muted">Email</dt>
         <dd>{user.email}</dd>
-        <dt className="text-slate-500">Role</dt>
+        <dt className="text-rd-muted">Role</dt>
         <dd>{user.role}</dd>
-        <dt className="text-slate-500">Created</dt>
+        <dt className="text-rd-muted">Created</dt>
         <dd>{new Date(user.createdAt).toLocaleString()}</dd>
       </dl>
       <div className="mt-6 flex gap-3">
         <Link
           to="/users"
-          className="rounded-md px-3 py-2 text-sm ring-1 ring-slate-300"
+          className="rounded-md px-3 py-2 text-sm ring-1 ring-rd-border"
         >
           Back
         </Link>
@@ -83,7 +83,7 @@ export function UserDetail({
           <ErrorState message={errorMessage(remove.error)} />
         ) : null}
         <div className="mt-4 flex justify-end gap-3">
-          <Button variant="secondary" onClick={() => setConfirming(false)}>
+          <Button variant="outline" onClick={() => setConfirming(false)}>
             Cancel
           </Button>
           <Button

@@ -1,5 +1,6 @@
 import { Field as BaseField } from '@base-ui/react/field'
 import type { ReactNode } from 'react'
+import { cn } from '#/lib/cn'
 
 export interface FieldProps {
   label: string
@@ -9,6 +10,7 @@ export interface FieldProps {
   error?: string | undefined
   description?: string
   name?: string
+  className?: string
 }
 
 /** Label + control + error, accessible by default (label association, aria-invalid, aria-describedby). */
@@ -18,26 +20,27 @@ export function Field({
   error,
   description,
   name,
+  className,
 }: FieldProps) {
   const invalid = error !== undefined && error !== ''
   return (
     <BaseField.Root
       name={name}
       invalid={invalid}
-      className="flex flex-col gap-1"
+      className={cn('flex flex-col gap-2', className)}
     >
-      <BaseField.Label className="text-sm font-medium text-slate-900">
+      <BaseField.Label className="text-sm font-medium text-rd-text">
         {label}
       </BaseField.Label>
       {children}
       {description ? (
-        <BaseField.Description className="text-xs text-slate-500">
+        <BaseField.Description className="text-xs text-rd-muted">
           {description}
         </BaseField.Description>
       ) : null}
       <BaseField.Error
         match={invalid}
-        className="text-sm text-red-600"
+        className="text-sm text-rd-err"
         role="alert"
       >
         {error}

@@ -1,4 +1,75 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --rd-bg: #f5f5f4;
+  --rd-sidebar: #ffffff;
+  --rd-card: #ffffff;
+  --rd-border: #e7e5e4;
+  --rd-text: #0a0a0a;
+  --rd-muted: #71717a;
+  --rd-active: #e7e5e4a6;
+  --rd-accent: #2b5cff;
+  --rd-bar: #d4d4d8;
+  --rd-ok: #15803d;
+  --rd-ok-bg: #16a34a1a;
+  --rd-warn: #b45309;
+  --rd-warn-bg: #d977061a;
+  --rd-err: #dc2626;
+  --rd-err-bg: #dc26261a;
+  --rd-info: #2563eb;
+  --rd-info-bg: #2563eb1a;
+  --rd-neutral-bg: #0000000d;
+  color-scheme: light;
+}
+
+.dark {
+  --rd-bg: #0a0a0a;
+  --rd-sidebar: #111111;
+  --rd-card: #1a1a1a;
+  --rd-border: #262626;
+  --rd-text: #fafafa;
+  --rd-muted: #a3a3a3;
+  --rd-active: #1f1f1f;
+  --rd-bar: #4a4a4a;
+  --rd-ok: #4ade80;
+  --rd-ok-bg: #4ade8026;
+  --rd-warn: #fbbf24;
+  --rd-warn-bg: #fbbf2426;
+  --rd-err: #f87171;
+  --rd-err-bg: #f8717126;
+  --rd-info: #60a5fa;
+  --rd-info-bg: #60a5fa26;
+  --rd-neutral-bg: #ffffff14;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-rd-bg: var(--rd-bg);
+  --color-rd-sidebar: var(--rd-sidebar);
+  --color-rd-card: var(--rd-card);
+  --color-rd-border: var(--rd-border);
+  --color-rd-text: var(--rd-text);
+  --color-rd-muted: var(--rd-muted);
+  --color-rd-active: var(--rd-active);
+  --color-rd-accent: var(--rd-accent);
+  --color-rd-bar: var(--rd-bar);
+  --color-rd-ok: var(--rd-ok);
+  --color-rd-ok-bg: var(--rd-ok-bg);
+  --color-rd-warn: var(--rd-warn);
+  --color-rd-warn-bg: var(--rd-warn-bg);
+  --color-rd-err: var(--rd-err);
+  --color-rd-err-bg: var(--rd-err-bg);
+  --color-rd-info: var(--rd-info);
+  --color-rd-info-bg: var(--rd-info-bg);
+  --color-rd-neutral-bg: var(--rd-neutral-bg);
+}
 
 * {
   box-sizing: border-box;
@@ -12,4 +83,8 @@ body,
 
 body {
   margin: 0;
+  background: var(--rd-bg);
+  color: var(--rd-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }

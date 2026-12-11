@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { getUserOptions } from '#/api/gen/@tanstack/react-query.gen'
 import { UserDetail } from '#/features/users/user-detail'
 
-export const Route = createFileRoute('/users/$userId')({
+export const Route = createFileRoute('/_app/users/$userId')({
   params: {
     parse: (raw) => ({
       userId: z.coerce.number().int().min(1).parse(raw.userId),
